@@ -440,10 +440,10 @@ Common locations this catches:
    d. Do not add missing CRs -- just report them with correct severity.
    e. List each missing CR individually in the final response with its
       name and severity.
-2. **Pool profile review.** Compare each partner PerformanceProfile with the
-   target reference pool profiles using `references/cr-matching-heuristics.md`.
-   For each unmatched profile, preserve the CR and binding. Name the pool and
-   profile and explain why no reference pool matches in a `[!]` checklist item and the final response.
+2. **Pool profile review.** Follow `references/cr-matching-heuristics.md`.
+   Verify inherited changes on matched profiles. For each unmatched profile,
+   preserve the CR and binding. Name the pool and profile and explain why no
+   reference pool matches in a `[!]` checklist item and the final response.
 3. **Present `checklist.md`.** Give every partner CR and checklist item a status:
    - `[x]` applied automatically (include what changed)
    - `[!]` flagged for review (include why and what was decided)

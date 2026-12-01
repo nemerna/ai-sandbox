@@ -66,14 +66,18 @@ even when the names are identical.
   use a subset. Match by PTP profile type, not name.
 
 ### PerformanceProfile
-- Primary: `spec.cpu.isolated`, `spec.cpu.reserved`
-- Secondary: `spec.hugepages`
 - Compare the effective `spec.realTimeKernel.enabled` values after patches.
   Explicit `true` and `false` describe different workload roles. When all
   target reference candidates explicitly disable real-time and the partner
   enables it, preserve the existing profile and warn that none of those
   reference pool configurations match. This mismatch takes precedence over
   the generic partner-duplicated CR guidance.
+- A profile built from a reference CR is matched when its effective role is
+  compatible with that reference. Keep partner-specific pool names, selectors,
+  CPU allocations, and hugepage settings. Verify that the new base fields reach
+  the partner pool, and record those inherited changes as applied.
+- For standalone profiles, use `spec.cpu.isolated`, `spec.cpu.reserved`, and
+  `spec.hugepages` to distinguish candidates with compatible workload roles.
 - Usually 1-to-1 but partner may have per-hardware-type variants.
 - When multiple PerformanceProfiles exist (e.g. one per
   MachineConfigPool), match by role/intent (e.g. high-throughput vs
